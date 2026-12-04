@@ -1,0 +1,10 @@
+[project]
+name = "pqc-upgrade"
+version = "0.1.0"
+description = "Check and update OpenSSH post-quantum key exchange"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false
