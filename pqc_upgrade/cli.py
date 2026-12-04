@@ -229,9 +229,28 @@ def menu(aliases, algorithms):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all", action="store_true", help="check all configured aliases")
-    parser.add_argument("aliases", nargs="*")
+    parser = argparse.ArgumentParser(
+        prog="python3 -m pqc_upgrade",
+        description=(
+            "Check whether fresh SSH connections negotiate post-quantum key exchange "
+            "(PQC) with your existing client settings. Run without arguments in a "
+            "terminal to check hosts, preview changes, or update supported OpenSSH servers."
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Examples:
+  python3 -m pqc_upgrade                    Open the interactive menu
+  python3 -m pqc_upgrade --all              Check all configured aliases
+  python3 -m pqc_upgrade router build-box   Check two aliases
+
+Non-interactive check exit codes:
+  0  Every checked host uses PQC by default
+  1  At least one host uses classical KEX or could not be verified
+  2  Invalid arguments or a local setup error""",
+    )
+    parser.add_argument("--all", action="store_true",
+                        help="check all named aliases from ~/.ssh/config and its Include files")
+    parser.add_argument("aliases", nargs="*", metavar="ALIAS",
+                        help="check one or more named SSH aliases")
     args = parser.parse_args(argv)
     if args.all and args.aliases:
         parser.error("choose --all or explicit aliases")

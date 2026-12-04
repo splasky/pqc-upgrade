@@ -1,13 +1,19 @@
 # SSH PQC checker and updater
 
-Install uv and OpenSSH, then run `uv sync --locked` to create the project’s
-`.venv`. The project is MIT licensed and uses the Python standard library.
+## Quick start
+
+From the project directory, use Python 3.10+ and the OpenSSH client. The
+project is MIT licensed and uses only the Python standard library.
 
 ```sh
-uv run python -m pqc_upgrade
-uv run python -m pqc_upgrade --all
-uv run python -m pqc_upgrade openwrt
+python3 -m pqc_upgrade
+python3 -m pqc_upgrade --all
+python3 -m pqc_upgrade router build-box
+python3 -m pqc_upgrade --help
 ```
+
+If you use uv, run `uv sync --locked` to set up the project’s `.venv`. Then
+use `uv run python -m pqc_upgrade` with the same arguments.
 
 The interactive menu checks selected aliases or all aliases, previews updates,
 applies updates, and quits. Aliases come from `~/.ssh/config` and its includes.
@@ -49,6 +55,8 @@ requires manual review.
 
 ## Authentication and updates
 
+Remote configuration updates are experimental.
+
 Press Enter at the authentication prompt to use the alias’s SSH settings,
 including public-key authentication. Choose `p` for password or
 keyboard-interactive login. OpenSSH and remote sudo handle their own prompts.
@@ -73,13 +81,7 @@ The rollback state lives under `/run/pqc-upgrade` and depends on systemd.
 
 ## Local verification
 
-Run `uv run python -m unittest discover -s tests`. The tests exercise
+Run `python3 -m unittest discover -s tests`. The tests exercise
 negotiation classification, summaries, authentication dispatch, and the
 read-only OpenWrt path. Live platform updates and timed rollback still require
 end-to-end verification on disposable hosts.
-
-## Git in the initial workspace
-
-This workspace stores Git metadata in `.git-local` because its `.git` mount
-is read-only. Use `git --git-dir=.git-local --work-tree=. status` from the
-project root. Normal clones use the default Git layout.
